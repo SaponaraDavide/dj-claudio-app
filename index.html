@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src blob:; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>DJ Claudio</title>
+<meta name="description" content="Suona i tuoi mashup con una sfera 3D a ritmo di musica. Funziona anche senza Internet.">
+<meta name="theme-color" content="#09090e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DJ Claudio">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>DJ Claudio</h1>
+    <button id="install" class="badge" hidden>Installa</button>
+  </header>
+  <p id="message" role="status" hidden></p>
+
+  <section class="deck">
+    <canvas id="ball" role="img" aria-label="Sfera che si muove a ritmo di musica"></canvas>
+    <div class="names"><strong id="title"></strong><span id="detail"></span></div>
+    <div class="progress"><span id="elapsed">0:00</span><input id="seek" class="slider" type="range" min="0" max="1000" value="0" aria-label="Posizione nel brano"><span id="total">0:00</span></div>
+    <div class="controls">
+      <button id="back" class="round" aria-label="Brano precedente"><svg viewBox="0 0 24 24"><path d="M19 4L8 12l11 8zM4 4h3v16H4z"/></svg></button>
+      <button id="toggle" class="round main" aria-label="Riproduci"></button>
+      <button id="skip" class="round" aria-label="Prossimo brano"><svg viewBox="0 0 24 24"><path d="M5 4l11 8-11 8zM17 4h3v16h-3z"/></svg></button>
+      <button id="menu-open" class="icon" aria-label="I tuoi mashup" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </section>
+
+  <section id="menu" hidden>
+    <div class="menu-top"><h2>I tuoi mashup</h2><label class="badge strong">Aggiungi<input id="files" type="file" accept="audio/*,.mp3,.m4a,.wav,.flac,.ogg" multiple></label></div>
+    <label id="volume-row">Volume <input id="volume" class="slider" type="range" min="0" max="100" value="100"></label>
+    <ol id="songs"></ol>
+    <p class="note">I file restano su questo dispositivo: non vengono inviati da nessuna parte.</p>
+  </section>
+</main>
+<audio id="audio" preload="auto"></audio>
+<script src="ball.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
