@@ -1,5 +1,5 @@
 // Keeps the app itself on the device, so it opens without Internet. Songs are elsewhere (IndexedDB).
-const CACHE = "dj-claudio-1";
+const CACHE = "dj-claudio-2";
 const FILES = ["./", "app.css", "app.js", "ball.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", event => {

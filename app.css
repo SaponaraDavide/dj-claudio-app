@@ -2,7 +2,6 @@
 * { box-sizing:border-box; -webkit-tap-highlight-color:transparent }
 [hidden] { display:none !important }
 body { margin:0; color:#fff; font:16px/1.4 "Segoe UI",system-ui,sans-serif; background:radial-gradient(circle at 95% 5%,#0d2a33,transparent 45%),radial-gradient(circle at 0 85%,#25113a,transparent 50%),#09090e; background-attachment:fixed }
-main { max-width:640px; min-height:100dvh; margin:auto; padding:calc(16px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom)); display:flex; flex-direction:column }
 h1,h2 { margin:0 } h1 { font-size:28px } h2 { font-size:20px }
 button,input { font:inherit; color:inherit } button { cursor:pointer } button:disabled { opacity:.4; cursor:default }
 :focus-visible,label:focus-within { outline:2px solid #fff; outline-offset:3px }
@@ -12,23 +11,42 @@ header { min-height:44px; margin-bottom:14px }
 .badge.strong { border-color:transparent; background:linear-gradient(120deg,#0e8fae,#7a35dd 55%,#c92f78); font-weight:600 }
 .badge input { position:absolute; width:1px; height:1px; opacity:0 }
 #message { margin:0 0 14px; padding:12px 16px; border:1px solid #377f8d; border-radius:14px; background:#10272e }
-.deck { margin:auto 0; padding:16px 18px 22px; border:1px solid #6b5a94; border-right-color:#377f8d; border-radius:24px; background:linear-gradient(120deg,#1e1c27,#1b2a31); box-shadow:-12px 0 50px #9b4dff22,12px 0 50px #16d9f522 }
-#ball { display:block; width:min(100%,50dvh,460px); aspect-ratio:1; margin:auto }
 .names strong,.names span,.song strong,.song span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
 .names strong { font-size:19px } .names span,.song span,.progress,.note { color:var(--dim) } .names span { min-height:1.4em }
-.progress { display:flex; align-items:center; gap:12px; margin:16px 0; font-size:14px; font-variant-numeric:tabular-nums }
 .slider { flex:1; min-width:0; appearance:none; height:30px; margin:0; background:none; cursor:pointer }
 .slider::-webkit-slider-runnable-track { height:6px; border-radius:9px; background:linear-gradient(90deg,var(--cyan),var(--violet)) 0/var(--at,0%) 100% no-repeat #3b3d48 }
 .slider::-webkit-slider-thumb { appearance:none; width:18px; height:18px; margin-top:-6px; border-radius:50%; background:#fff }
 .slider::-moz-range-track { height:6px; border-radius:9px; background:#3b3d48 } .slider::-moz-range-progress { height:6px; border-radius:9px; background:linear-gradient(90deg,var(--cyan),var(--violet)) }
-.controls { display:grid; grid-template-columns:1fr auto auto auto 1fr; align-items:center; gap:16px } #back { grid-column:2 } #menu-open { justify-self:end }
 .round { width:52px; height:52px; padding:0; border:1px solid #555867; border-radius:50%; background:#30323c; display:grid; place-items:center } .round svg { width:22px; fill:currentColor }
 .round.main { width:68px; height:68px; background:#e4e5ee; color:#17181d }
 .icon { width:46px; height:46px; padding:0; display:grid; place-items:center; border:0; border-radius:14px; background:none; color:#b9bbc8 } .icon svg { width:26px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round }
 .icon[aria-expanded=true] { color:var(--cyan); background:#16d9f51c }
-#menu { margin-top:14px; padding:16px; border:1px solid var(--line); border-radius:24px; background:#16171dcc }
 #volume-row { display:flex; align-items:center; gap:12px; margin-top:12px; color:var(--dim) }
 #songs { list-style:none; margin:14px 0 0; padding:0 } #songs li { display:flex; gap:6px; margin-bottom:8px; border:1px solid var(--line); border-radius:14px; background:linear-gradient(90deg,#2a2035,var(--card)) } #songs li.on { border-color:var(--cyan) }
 .song { flex:1; min-width:0; padding:12px 4px 12px 16px; border:0; background:none; text-align:left } .remove { width:48px; border:0; background:none; color:var(--dim) }
 .note { margin:10px 0 0; font-size:14px }
-body.open #ball { width:min(60%,26dvh) } body.open .deck { margin:0 }
+:root { --bar:150px }
+main { max-width:640px; min-height:100dvh; margin:auto; padding:calc(16px + env(safe-area-inset-top)) 14px calc(var(--bar) + 16px); display:flex; flex-direction:column }
+
+/* what is playing, without a frame around it */
+.stage { flex:1; display:flex; flex-direction:column; justify-content:center; gap:14px; text-align:center }
+#ball { display:block; width:min(100%,52dvh,460px); aspect-ratio:1; margin:0 auto }
+.names strong { font-size:22px }
+
+/* the bar at the bottom: see-through, the page shows behind it */
+.bar { position:fixed; left:0; right:0; bottom:0; z-index:4; padding:8px max(14px,calc(50% - 320px)) calc(12px + env(safe-area-inset-bottom));
+  background:#14151cb8; border-top:1px solid #ffffff1a; backdrop-filter:blur(18px) saturate(140%); -webkit-backdrop-filter:blur(18px) saturate(140%) }
+.progress { display:flex; align-items:center; gap:12px; margin:0 0 4px; font-size:14px; font-variant-numeric:tabular-nums }
+.controls { display:grid; grid-template-columns:1fr auto auto auto 1fr; align-items:center; gap:14px } #back { grid-column:2 } #menu-open { justify-self:end }
+.bar .round { width:48px; height:48px; background:#30323cd9 } .bar .round.main { width:60px; height:60px; background:#e4e5ee }
+
+/* the songs slide up from the bottom, above the bar */
+#menu { position:fixed; left:0; right:0; bottom:var(--bar); z-index:3; width:min(640px,100%); margin:auto; height:min(620px,calc(100dvh - var(--bar) - 60px));
+  display:flex; flex-direction:column; padding:10px 16px 0; border:1px solid #ffffff1a; border-bottom:0; border-radius:24px 24px 0 0;
+  background:#16171df0; backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); box-shadow:0 -20px 60px #000a;
+  transform:translateY(calc(100% + var(--bar))); visibility:hidden; transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .32s }
+body.open #menu { transform:none; visibility:visible; transition:transform .32s cubic-bezier(.2,.8,.2,1) }
+#menu::before { content:""; align-self:center; width:44px; height:5px; margin-bottom:10px; border-radius:9px; background:#ffffff33 }
+#songs { flex:1; min-height:0; overflow-y:auto }
+@media (prefers-reduced-motion:reduce) { #menu,body.open #menu { transition:none } }
+

@@ -23,25 +23,28 @@
   </header>
   <p id="message" role="status" hidden></p>
 
-  <section class="deck">
+  <section class="stage">
     <canvas id="ball" role="img" aria-label="Sfera che si muove a ritmo di musica"></canvas>
     <div class="names"><strong id="title"></strong><span id="detail"></span></div>
-    <div class="progress"><span id="elapsed">0:00</span><input id="seek" class="slider" type="range" min="0" max="1000" value="0" aria-label="Posizione nel brano"><span id="total">0:00</span></div>
-    <div class="controls">
-      <button id="back" class="round" aria-label="Brano precedente"><svg viewBox="0 0 24 24"><path d="M19 4L8 12l11 8zM4 4h3v16H4z"/></svg></button>
-      <button id="toggle" class="round main" aria-label="Riproduci"></button>
-      <button id="skip" class="round" aria-label="Prossimo brano"><svg viewBox="0 0 24 24"><path d="M5 4l11 8-11 8zM17 4h3v16h-3z"/></svg></button>
-      <button id="menu-open" class="icon" aria-label="I tuoi mashup" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-    </div>
-  </section>
-
-  <section id="menu" hidden>
-    <div class="menu-top"><h2>I tuoi mashup</h2><label class="badge strong">Aggiungi<input id="files" type="file" accept="audio/*,.mp3,.m4a,.wav,.flac,.ogg" multiple></label></div>
-    <label id="volume-row">Volume <input id="volume" class="slider" type="range" min="0" max="100" value="100"></label>
-    <ol id="songs"></ol>
-    <p class="note">I file restano su questo dispositivo: non vengono inviati da nessuna parte.</p>
   </section>
 </main>
+
+<section id="menu" aria-label="I tuoi mashup" inert>
+  <div class="menu-top"><h2>I tuoi mashup</h2><label class="badge strong">Aggiungi<input id="files" type="file" accept="audio/*,.mp3,.m4a,.wav,.flac,.ogg" multiple></label></div>
+  <label id="volume-row">Volume <input id="volume" class="slider" type="range" min="0" max="100" value="100"></label>
+  <ol id="songs"></ol>
+  <p class="note">I file restano su questo dispositivo: non vengono inviati da nessuna parte.</p>
+</section>
+
+<nav class="bar" aria-label="Comandi">
+  <div class="progress"><span id="elapsed">0:00</span><input id="seek" class="slider" type="range" min="0" max="1000" value="0" aria-label="Posizione nel brano"><span id="total">0:00</span></div>
+  <div class="controls">
+    <button id="back" class="round" aria-label="Brano precedente"><svg viewBox="0 0 24 24"><path d="M19 4L8 12l11 8zM4 4h3v16H4z"/></svg></button>
+    <button id="toggle" class="round main" aria-label="Riproduci"></button>
+    <button id="skip" class="round" aria-label="Prossimo brano"><svg viewBox="0 0 24 24"><path d="M5 4l11 8-11 8zM17 4h3v16h-3z"/></svg></button>
+    <button id="menu-open" class="icon" aria-label="Impostazioni e mashup" title="Impostazioni e mashup" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></button>
+  </div>
+</nav>
 <audio id="audio" preload="auto"></audio>
 <script src="ball.js"></script>
 <script src="app.js"></script>

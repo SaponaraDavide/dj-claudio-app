@@ -150,10 +150,15 @@ function render() {
   }));
 }
 function openMenu(open) {
-  $("menu").hidden = !open;
-  $("menu-open").setAttribute("aria-expanded", open);
   document.body.classList.toggle("open", open);
+  $("menu").inert = !open;
+  $("menu-open").setAttribute("aria-expanded", open);
 }
+// A tap on the page above closes the list, like Escape; it rises right above the bar, whatever its height.
+document.querySelector("main").addEventListener("pointerdown", () => openMenu(false));
+document.addEventListener("keydown", event => { if (event.key === "Escape") openMenu(false); });
+new ResizeObserver(([bar]) => document.documentElement.style.setProperty(
+  "--bar", `${Math.ceil(bar.target.getBoundingClientRect().height)}px`)).observe(document.querySelector(".bar"));
 function progress() {
   const total = current?.seconds ?? 0, now = dragging ? total * $("seek").value / 1000 : audio.currentTime;
   $("elapsed").textContent = time(Math.min(now, total));
@@ -169,7 +174,7 @@ function animate() {
 $("toggle").onclick = toggle;
 $("skip").onclick = () => step(1);
 $("back").onclick = back;
-$("menu-open").onclick = () => openMenu($("menu").hidden);
+$("menu-open").onclick = () => openMenu(!document.body.classList.contains("open"));
 $("files").onchange = async event => { const chosen = [...event.target.files]; event.target.value = ""; await add(chosen); };
 $("seek").oninput = () => { dragging = true; progress(); };
 $("seek").onchange = () => { if (current) audio.currentTime = current.seconds * $("seek").value / 1000; dragging = false; progress(); };
